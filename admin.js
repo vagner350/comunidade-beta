@@ -585,7 +585,7 @@
     // ----- aprovação automática -----
     var s2 = el("section", "cf-box");
     s2.appendChild(el("h3", "", "Aprovação automática pelo pagamento"));
-    s2.appendChild(el("p", "ad-trecho", "Cole o endereço abaixo no campo de webhook (ou postback / notificação) da Dignopay, para o evento de pagamento aprovado. Quando a Dignopay avisar que o pagamento foi confirmado, o afiliado é aprovado sozinho. Reembolsos e cancelamentos voltam o afiliado para pendente. Quem você bloqueou continua bloqueado."));
+    s2.appendChild(el("p", "ad-trecho", "Cole o endereço abaixo no painel de pedidos do checkout de R$ 57 (pagamento57.amazoleafiliados.com.br/pedidos.php), na aba Webhook. Quando o pagamento é confirmado, o checkout avisa a comunidade e o afiliado é aprovado sozinho, já com o e-mail usado na compra. Quem você bloqueou continua bloqueado."));
     var url = el("input", "cf-url"); url.readOnly = true; url.value = d.webhook_url; url.setAttribute("aria-label", "Endereço do webhook");
     var avisoUrl = el("div", "msg");
     var linhaUrl = el("div", "adm-bar");
@@ -595,7 +595,7 @@
       catch (e) { url.select(); msg(avisoUrl, "Selecione e copie o endereço manualmente.", ""); }
     }));
     linhaUrl.appendChild(btn("Gerar nova chave", "abtn ghost", async function () {
-      if (!confirm("Gerar uma nova chave? O endereço atual para de funcionar e você precisa colar o novo na Dignopay.")) return;
+      if (!confirm("Gerar uma nova chave? O endereço atual para de funcionar e você precisa colar o novo no painel de pedidos do checkout.")) return;
       var rr = await api("webhook_regenerar", {});
       if (!rr.ok) { msg(avisoUrl, "Não foi possível gerar a chave.", "err"); return; }
       config(corpo);
@@ -604,7 +604,7 @@
     s2.appendChild(el("small", "cf-alerta", "Trate esse endereço como uma senha: quem o conhece pode aprovar afiliados."));
 
     s2.appendChild(el("h4", "", "Últimos avisos recebidos"));
-    if (!d.eventos.length) s2.appendChild(el("div", "ad-trecho", "Ainda não chegou nenhum aviso. Depois de configurar na Dignopay, faça um pagamento de teste e ele aparece aqui."));
+    if (!d.eventos.length) s2.appendChild(el("div", "ad-trecho", "Ainda não chegou nenhum aviso. Depois de colar o endereço no painel de pedidos do checkout, faça um pagamento de teste e ele aparece aqui."));
     else {
       var tab = el("table", "adm-tab");
       var th = el("tr");

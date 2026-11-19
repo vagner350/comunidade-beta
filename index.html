@@ -1483,7 +1483,7 @@ document.addEventListener('click',function(e){
     return new Promise(function (res) {
       if (window.Admin) return res();
       var sc = document.createElement("script");
-      sc.src = "admin.js?v=20261112"; sc.onload = function () { res(); }; sc.onerror = function () { res(); };
+      sc.src = "admin.js?v=20261118"; sc.onload = function () { res(); }; sc.onerror = function () { res(); };
       document.head.appendChild(sc);
     });
   }
@@ -1768,7 +1768,7 @@ document.addEventListener('click',function(e){
         // Grupo WhatsApp: vai direto para o link do grupo (cadastrado em Gerenciar Conteúdo)
         if (sec.id === "grupo" && (liberado || ehAdmin)) {
           var alvo = (CONTEUDO.grupo || []).filter(function (it) { return linkSeguro(it.link); })[0];
-          if (alvo) { window.open(alvo.link, "_blank", "noopener"); return; }
+          if (alvo) { fecharMenu(); window.open(alvo.link, "_blank", "noopener"); return; }
         }
         abrirSecao(sec.id); window.scrollTo(0, 0);
       });

@@ -4,7 +4,8 @@
 declare(strict_types=1);
 
 $arquivo = __DIR__ . '/config.php';
-if (is_file($arquivo)) { http_response_code(404); exit; }
+// Também fecha quando o site usa a configuração principal (amazoleafiliados.com.br usa a do comunidade.amazole.me)
+if (is_file($arquivo) || is_file('/home/u616319980/domains/amazole.me/public_html/comunidade/api/config.php')) { http_response_code(404); exit; }
 
 const DB_HOST = '127.0.0.1';
 const DB_PORT = 3306;
