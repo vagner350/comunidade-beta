@@ -799,6 +799,10 @@
   #app .pm-hero-fotos img:nth-child(2){width:100px;height:134px;margin:0 -10px;position:relative;z-index:1}
   #app .pm-hero-fotos img:nth-child(3){transform:rotate(7deg) translateY(6px)}
 
+  #app .pm-regra{display:flex;gap:14px;align-items:flex-start;background:#fff8e6;border:2px solid #f1d58a;border-radius:16px;padding:16px 18px;margin-bottom:16px}
+  #app .pm-regra-ic{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:50%;background:#e0a526;color:#fff;font-family:var(--display);font-weight:800;font-size:1.05rem}
+  #app .pm-regra-tx strong{display:block;font-family:var(--display);color:#5c3d00;font-size:1.05rem;line-height:1.25;margin-bottom:4px}
+  #app .pm-regra-tx p{margin:0;color:#6b4e12;font-size:.93rem;line-height:1.45}
   #app .pm-aviso{background:var(--broto);border-left:4px solid var(--folha);color:var(--floresta);border-radius:14px;padding:14px 16px;margin-bottom:16px;line-height:1.45}
   #app .pm-h{font-size:1.15rem;color:var(--floresta);margin:4px 0 10px}
   #app .pm-meus{margin-bottom:20px;padding:0}
@@ -1826,6 +1830,15 @@ document.addEventListener('click',function(e){
     topo.appendChild(mini);
     corpo.appendChild(topo);
 
+    // Regra de envio: só para afiliado ativo com vendas recentes
+    var regra = criar("div", "pm-regra"); regra.setAttribute("role", "note");
+    var ic = criar("span", "pm-regra-ic", "!"); ic.setAttribute("aria-hidden", "true");
+    var rt = criar("div", "pm-regra-tx");
+    rt.appendChild(criar("strong", "", "Válido só para afiliado ativo, com vendas recentes"));
+    rt.appendChild(criar("p", "", "Antes de aprovar o envio, nossa equipe confere se você continua vendendo. Pedidos de quem está sem vendas recentes não são enviados."));
+    regra.appendChild(ic); regra.appendChild(rt);
+    corpo.appendChild(regra);
+
     var aviso = criar("div", "pm-aviso"); aviso.hidden = true; aviso.setAttribute("role", "status");
     corpo.appendChild(aviso);
     var listaBox = criar("section", "pm-meus"); listaBox.hidden = true;
@@ -2018,7 +2031,7 @@ document.addEventListener('click',function(e){
     var enviar = criar("button", "pm-enviar", "Enviar solicitação"); enviar.type = "submit";
     var geral = criar("p", "pm-geral"); geral.setAttribute("role", "alert");
     fim.appendChild(enviar); fim.appendChild(geral);
-    fim.appendChild(criar("p", "pm-letra", "Seus dados ficam só com a equipe Amazolé e são usados apenas para conferir e entregar o prêmio."));
+    fim.appendChild(criar("p", "pm-letra", "O envio é só para afiliado ativo, com vendas recentes. Seus dados ficam com a equipe Amazolé e são usados apenas para conferir e entregar o prêmio."));
     form.appendChild(fim);
     corpo.appendChild(form);
 
