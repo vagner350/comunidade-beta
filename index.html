@@ -786,6 +786,127 @@
   @media (prefers-reduced-motion:reduce){
     #app .side,#app .app-fundo,#app .go,#app .app-menu-btn{transition:none!important}
   }
+  /* ================================================================
+     SOLICITAR PREMIAÇÃO (área do afiliado)
+     ================================================================ */
+  #app .main-body.pm{display:block;max-width:900px}
+  #app .pm-hero{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;background:var(--floresta);color:#fff;border-radius:22px;padding:28px 30px;margin-bottom:16px;overflow:hidden}
+  #app .pm-hero h2{color:#fff;font-size:clamp(1.45rem,3.6vw,2.1rem);line-height:1.1;margin:0 0 10px;text-wrap:balance}
+  #app .pm-hero p{color:#cfe8da;margin:0;max-width:52ch;line-height:1.5}
+  #app .pm-hero-fotos{display:flex;align-items:flex-end}
+  #app .pm-hero-fotos img{width:84px;height:112px;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))}
+  #app .pm-hero-fotos img:nth-child(1){transform:rotate(-7deg) translateY(6px)}
+  #app .pm-hero-fotos img:nth-child(2){width:100px;height:134px;margin:0 -10px;position:relative;z-index:1}
+  #app .pm-hero-fotos img:nth-child(3){transform:rotate(7deg) translateY(6px)}
+
+  #app .pm-aviso{background:var(--broto);border-left:4px solid var(--folha);color:var(--floresta);border-radius:14px;padding:14px 16px;margin-bottom:16px;line-height:1.45}
+  #app .pm-h{font-size:1.15rem;color:var(--floresta);margin:4px 0 10px}
+  #app .pm-meus{margin-bottom:20px;padding:0}
+  #app .pm-ped{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:16px;margin-bottom:10px}
+  #app .pm-ped-cab{display:flex;align-items:center;gap:14px}
+  #app .pm-ped-img{width:52px;height:68px;flex:none;object-fit:contain;background:var(--nevoa);border-radius:10px;padding:4px}
+  #app .pm-ped-1m{display:grid;place-items:center;background:#0b2a20;color:#f0cf74;font-family:var(--display);font-weight:800}
+  #app .pm-ped-tx{flex:1;min-width:0}
+  #app .pm-ped-tx h4{font-family:var(--display);font-size:1.05rem;color:var(--floresta);margin:0 0 2px}
+  #app .pm-ped-tx p{margin:0;color:var(--suave);font-size:.88rem;overflow-wrap:anywhere}
+  #app .pm-st{flex:none;font-size:.8rem;font-weight:700;padding:6px 10px;border-radius:999px;white-space:nowrap}
+  #app .st-analise{background:#fff3d6;color:#7a4f00}
+  #app .st-aprovada{background:var(--broto);color:var(--floresta)}
+  #app .st-enviada{background:#e2eefc;color:#1b4a86}
+  #app .st-entregue{background:var(--folha);color:#fff}
+  #app .st-recusada{background:#fde7e4;color:#a8261b}
+  #app .pm-trilho{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin:16px 0 2px;padding:0}
+  #app .pm-trilho li{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+  #app .pm-trilho li+li::before{content:"";position:absolute;top:6px;right:50%;width:100%;height:3px;background:#dfeae3;z-index:0}
+  #app .pm-trilho li.feito::before,#app .pm-trilho li.agora::before{background:var(--folha)}
+  #app .pm-ponto{position:relative;z-index:1;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid #dfeae3}
+  #app .pm-trilho li.feito .pm-ponto{background:var(--folha);border-color:var(--folha)}
+  #app .pm-trilho li.agora .pm-ponto{background:#fff;border-color:var(--folha);box-shadow:0 0 0 4px rgba(29,122,82,.18)}
+  #app .pm-et{font-size:.78rem;color:var(--suave);font-weight:600;line-height:1.2}
+  #app .pm-trilho li.agora .pm-et{color:var(--floresta);font-weight:800}
+  #app .pm-rastreio{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:14px;padding:12px 14px;background:var(--nevoa);border-radius:12px}
+  #app .pm-rastreio span{font-size:.82rem;color:var(--suave);width:100%}
+  #app .pm-rastreio strong{font-size:1.05rem;letter-spacing:.04em;color:var(--floresta);overflow-wrap:anywhere}
+  #app .pm-copiar{margin-left:auto;min-height:40px;padding:8px 14px;border-radius:10px;border:2px solid var(--linha);background:#fff;color:var(--floresta);font:inherit;font-weight:700;cursor:pointer}
+  #app .pm-nota{margin:12px 0 0;color:var(--texto);font-size:.92rem;line-height:1.5;padding-left:12px;border-left:3px solid var(--linha)}
+  #app .pm-ped.recusada .pm-nota{border-left-color:#f1c5c0}
+
+  #app .pm-form{display:block}
+  #app .pm-bloco{border:1px solid var(--linha);background:#fff;border-radius:20px;padding:22px;margin:0 0 14px;min-width:0}
+  #app .pm-leg{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:1.15rem;color:var(--floresta);letter-spacing:-.01em;padding:0;float:left;width:100%}
+  #app .pm-leg+*{clear:both}
+  #app .pm-num{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:50%;background:var(--floresta);color:#fff;font-size:.95rem}
+  #app .pm-dica{margin:6px 0 16px;color:var(--suave);font-size:.92rem;line-height:1.45}
+  #app .pm-grade{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  #app .pm-op{position:relative;display:flex;flex-direction:column;border:2px solid var(--linha);border-radius:16px;background:#fff;cursor:pointer;overflow:hidden;
+    transition:border-color 150ms ease,box-shadow 150ms ease,transform 160ms var(--ease-out);-webkit-user-select:none;user-select:none}
+  #app .pm-op:active{transform:scale(.98)}
+  #app .pm-radio{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+  #app .pm-fig{position:relative;aspect-ratio:3/4;display:grid;place-items:center;background:linear-gradient(180deg,var(--nevoa),#e2eee6)}
+  #app .pm-fig img{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);object-fit:contain;filter:drop-shadow(0 10px 14px rgba(15,61,46,.25))}
+  #app .pm-bloco,#app .pm-campo{scroll-margin-top:80px}
+  #app .pm-fig-1m{background:radial-gradient(120% 90% at 50% 20%,#1d5a43 0%,#0b2a20 70%)}
+  #app .pm-placa{display:flex;flex-direction:column;align-items:center;justify-content:center;width:78%;height:86%;border-radius:10px;
+    border:3px solid #d9b45a;background:linear-gradient(160deg,#123c2d,#081f17);box-shadow:inset 0 0 0 6px rgba(217,180,90,.15),0 14px 22px rgba(0,0,0,.35);text-align:center}
+  #app .pm-placa strong{font-family:var(--display);font-size:clamp(2.2rem,7vw,3.2rem);line-height:1;letter-spacing:-.04em;
+    background:linear-gradient(180deg,#fbe7a6,#d0a043 60%,#a6782a);-webkit-background-clip:text;background-clip:text;color:transparent}
+  #app .pm-placa-t,#app .pm-placa-b{color:#e8cf8a;font-size:.72rem;font-weight:700}
+  #app .pm-placa-t{margin-bottom:6px}
+  #app .pm-placa-b{margin-top:6px}
+  #app .pm-op-tx{display:flex;flex-direction:column;gap:2px;padding:10px 12px 12px}
+  #app .pm-op-tx strong{font-family:var(--display);color:var(--floresta);font-size:1rem}
+  #app .pm-op-tx span{color:var(--suave);font-size:.8rem;line-height:1.3}
+  #app .pm-marca{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid var(--linha);opacity:.9}
+  #app .pm-op.on{border-color:var(--folha);box-shadow:0 0 0 4px rgba(29,122,82,.16)}
+  #app .pm-op.on .pm-marca{background:var(--folha) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.2 4.2L19 7'/%3E%3C/svg%3E") center/16px no-repeat;border-color:var(--folha)}
+  #app .pm-op:has(.pm-radio:focus-visible){outline:3px solid var(--folha);outline-offset:2px}
+  #app .pm-op.pedido{cursor:not-allowed;opacity:.55}
+  #app .pm-op.pedido:active{transform:none}
+  #app .pm-op.pedido .pm-marca{display:none}
+
+  #app .pm-linhas{display:grid;grid-template-columns:1fr 1fr;gap:14px 14px}
+  #app .pm-campo{display:flex;flex-direction:column;gap:6px;min-width:0}
+  #app .pm-campo.larga{grid-column:1/-1}
+  #app .pm-campo label{font-weight:700;font-size:.92rem;color:var(--texto)}
+  #app .pm-opc{font-weight:500;color:var(--suave)}
+  #app .pm-campo input,#app .pm-campo select{width:100%;box-sizing:border-box;min-height:52px;padding:12px 14px;border:2px solid var(--linha);border-radius:12px;background:#fff;
+    color:var(--texto);font:inherit;font-size:16px;transition:border-color 150ms ease,box-shadow 150ms ease}
+  #app .pm-campo input::placeholder{color:#8a9c92}
+  #app .pm-campo input:focus,#app .pm-campo select:focus{outline:none;border-color:var(--folha);box-shadow:0 0 0 4px rgba(29,122,82,.14)}
+  #app .pm-fixo{min-height:52px;display:flex;align-items:center;padding:12px 14px;border-radius:12px;background:var(--nevoa);color:var(--suave);overflow-wrap:anywhere}
+  #app .tem-erro input,#app .tem-erro select{border-color:#c0392b}
+  #app .pm-erro{color:#a8261b;font-size:.85rem;font-weight:600}
+  #app .pm-erro:empty{display:none}
+  #app .pm-cep-info{color:var(--suave);font-size:.85rem}
+  #app .pm-cep-info:empty{display:none}
+  #app .pm-fim{padding:4px 0 10px}
+  #app .pm-enviar{width:100%;min-height:58px;border:0;border-radius:14px;background:var(--pink);color:#fff;font:inherit;font-weight:800;font-size:1.1rem;cursor:pointer;
+    box-shadow:0 14px 30px -14px rgba(214,51,112,.8);touch-action:manipulation;transition:transform 160ms var(--ease-out),background-color 150ms ease}
+  #app .pm-enviar:active{transform:scale(.97)}
+  #app .pm-enviar:disabled{opacity:.7;cursor:progress}
+  #app .pm-geral{color:#a8261b;font-weight:700;margin:10px 0 0;text-align:center}
+  #app .pm-geral:empty{display:none}
+  #app .pm-letra{color:var(--suave);font-size:.82rem;text-align:center;margin:12px auto 0;max-width:52ch}
+  @media (hover:hover) and (pointer:fine){
+    #app .pm-op:not(.pedido):hover{border-color:#9cc7b0}
+    #app .pm-enviar:hover{background:var(--pink-escuro)}
+  }
+  @media (max-width:900px){
+    #app .pm-hero{grid-template-columns:1fr;padding:22px 20px;gap:18px}
+    #app .pm-hero-fotos{justify-content:center;order:-1}
+    #app .pm-hero-fotos img{width:66px;height:88px}
+    #app .pm-hero-fotos img:nth-child(2){width:80px;height:106px}
+    #app .pm-bloco{padding:18px 16px}
+    #app .pm-grade{grid-template-columns:1fr 1fr;gap:10px}
+  }
+  @media (max-width:600px){
+    #app .pm-linhas{grid-template-columns:1fr}
+    #app .pm-ped-cab{flex-wrap:wrap}
+    #app .pm-st{order:3;margin-left:66px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    #app .pm-op,#app .pm-enviar{transition:none}
+  }
 </style>
 <link rel="stylesheet" href="cursos.css?v=20261029b" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="cursos.css?v=20261029b"></noscript>
@@ -1410,7 +1531,8 @@ document.addEventListener('click',function(e){
     { id: "landing", nome: "Landing Page", icone: "🌐", sub: "Páginas de venda prontas para usar" },
     { id: "treinamentos", nome: "Treinamentos", icone: "🎓", sub: "Treinamentos para melhorar seus resultados" },
     { id: "automacao", nome: "Automação Whatsapp", icone: "🤖", sub: "Atendimento automático para o seu WhatsApp" },
-    { id: "grupo", nome: "Grupo Whatsapp", icone: "📱", sub: "Entre no grupo da comunidade" }
+    { id: "grupo", nome: "Grupo Whatsapp", icone: "📱", sub: "Entre no grupo da comunidade" },
+    { id: "premiacao", nome: "Solicitar premiação", icone: "🏆", sub: "Placas e quadros para quem bate as metas de comissão" }
   ];
   var ADMIN_SECAO = { id: "admin", nome: "Afiliados", icone: "👥", sub: "Aprove, cadastre e edite os afiliados da comunidade" };
 
@@ -1433,6 +1555,7 @@ document.addEventListener('click',function(e){
     { id: "admin_engajamento", nome: "Engajamento e avisos", icone: "📈", sub: "Quem está ativo, quem esfriou e avisos por e-mail" },
     ADMIN_SECAO,
     ADMIN_CURSOS,
+    { id: "admin_premios", nome: "Premiações", icone: "🏆", sub: "Pedidos de placas e quadros: dados, endereço e status da entrega" },
     { id: "admin_conteudo", nome: "Gerenciar Conteúdo", icone: "🗂️", sub: "Posts, criativos, produtos e links de cada seção" },
     { id: "admin_menu", nome: "Editar Menu", icone: "🧭", sub: "Nome, ícone, ordem e visibilidade das seções" },
     { id: "admin_config", nome: "Configurações", icone: "⚙️", sub: "Link de pagamento, vídeo, depoimentos e aprovação automática" }
@@ -1483,7 +1606,7 @@ document.addEventListener('click',function(e){
     return new Promise(function (res) {
       if (window.Admin) return res();
       var sc = document.createElement("script");
-      sc.src = "admin.js?v=20261118"; sc.onload = function () { res(); }; sc.onerror = function () { res(); };
+      sc.src = "admin.js?v=20261202"; sc.onload = function () { res(); }; sc.onerror = function () { res(); };
       document.head.appendChild(sc);
     });
   }
@@ -1626,6 +1749,334 @@ document.addEventListener('click',function(e){
     atualizar();
   }
 
+  // ===== SOLICITAR PREMIAÇÃO (placas e quadros) =====
+  var PREMIOS = [
+    { id: "10k", nome: "Placa 10K", meta: "R$ 10 mil em comissões sacadas", img: "img/premios/placa-10k.webp" },
+    { id: "50k", nome: "Quadro 50K", meta: "R$ 50 mil em comissões sacadas", img: "img/premios/quadro-50k.webp" },
+    { id: "100k", nome: "Quadro 100K", meta: "R$ 100 mil em comissões sacadas", img: "img/premios/quadro-100k.webp" },
+    { id: "1m", nome: "Placa 1 Milhão", meta: "R$ 1 milhão em comissões sacadas", img: "" }
+  ];
+  var PM_STATUS = { analise: "Em análise", aprovada: "Aprovada", enviada: "Enviada", entregue: "Entregue", recusada: "Recusada" };
+  var PM_ETAPAS = ["analise", "aprovada", "enviada", "entregue"];
+  var PM_ERROS = {
+    cpf_invalido: ["cpf", "Confira o CPF: os números não batem."],
+    whatsapp_invalido: ["whatsapp", "Informe o WhatsApp com DDD."],
+    cep_invalido: ["cep", "O CEP precisa ter 8 números."],
+    uf_invalida: ["uf", "Escolha o estado."],
+    url_invalida: ["comprovante", "O link precisa começar com https://"],
+    nivel_invalido: ["nivel", "Escolha qual prêmio você conquistou."],
+    ja_solicitado: ["nivel", "Você já pediu esse prêmio. Acompanhe o pedido logo acima."],
+    campo_longo: ["", "Algum campo passou do limite de caracteres."],
+    muitas_tentativas: ["", "Muitas tentativas seguidas. Espere alguns minutos e envie de novo."],
+    sem_acesso: ["", "Seu acesso ainda não foi liberado. Fale com o suporte."],
+    admin_nao_solicita: ["", "Você entrou como administrador. Para testar, entre com o e-mail de um afiliado."]
+  };
+  var UFS = "AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split(" ");
+
+  function soNum(v) { return String(v || "").replace(/\D/g, ""); }
+  function cpfValido(v) {
+    var d = soNum(v);
+    if (d.length !== 11 || /^(\d)\1{10}$/.test(d)) return false;
+    for (var t = 9; t < 11; t++) {
+      var s = 0;
+      for (var i = 0; i < t; i++) s += +d[i] * (t + 1 - i);
+      if (+d[t] !== ((10 * s) % 11) % 10) return false;
+    }
+    return true;
+  }
+  function mascara(inp, fn) { inp.addEventListener("input", function () { var f = fn(inp.value); if (f !== inp.value) inp.value = f; }); }
+  function mCpf(v) { var d = soNum(v).slice(0, 11); return d.replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d{1,2})$/, "$1-$2"); }
+  function mCep(v) { var d = soNum(v).slice(0, 8); return d.length > 5 ? d.slice(0, 5) + "-" + d.slice(5) : d; }
+  function mFone(v) {
+    var d = soNum(v).slice(0, 11);
+    if (d.length <= 2) return d.length ? "(" + d : "";
+    if (d.length <= 6) return "(" + d.slice(0, 2) + ") " + d.slice(2);
+    if (d.length <= 10) return "(" + d.slice(0, 2) + ") " + d.slice(2, 6) + "-" + d.slice(6);
+    return "(" + d.slice(0, 2) + ") " + d.slice(2, 7) + "-" + d.slice(7);
+  }
+  function premioPorId(id) { return PREMIOS.filter(function (p) { return p.id === id; })[0] || { nome: id }; }
+
+  function imgPremio(p) {
+    var fig = criar("div", "pm-fig" + (p.img ? "" : " pm-fig-1m"));
+    if (p.img) {
+      var im = criar("img"); im.src = p.img; im.alt = p.nome; im.loading = "lazy"; im.decoding = "async";
+      fig.appendChild(im);
+    } else {
+      // Ainda sem foto da placa de 1 milhão: placa desenhada
+      var pl = criar("div", "pm-placa");
+      pl.appendChild(criar("span", "pm-placa-t", "Parabéns"));
+      pl.appendChild(criar("strong", "", "1M"));
+      pl.appendChild(criar("span", "pm-placa-b", "em comissões"));
+      pl.setAttribute("aria-hidden", "true");
+      fig.appendChild(pl);
+    }
+    return fig;
+  }
+
+  async function renderPremiacao(corpo) {
+    var tk = corpo.dataset.t;
+    var topo = criar("section", "pm-hero");
+    var ht = criar("div", "pm-hero-txt");
+    ht.appendChild(criar("h2", "", "Bateu a meta? Peça a sua placa."));
+    ht.appendChild(criar("p", "", "Escolha o prêmio, preencha seus dados e o endereço de entrega. Nossa equipe confere as suas comissões e envia o prêmio até você."));
+    topo.appendChild(ht);
+    var mini = criar("div", "pm-hero-fotos");
+    PREMIOS.slice(0, 3).forEach(function (p) { var i = criar("img"); i.src = p.img; i.alt = ""; i.decoding = "async"; mini.appendChild(i); });
+    mini.setAttribute("aria-hidden", "true");
+    topo.appendChild(mini);
+    corpo.appendChild(topo);
+
+    var aviso = criar("div", "pm-aviso"); aviso.hidden = true; aviso.setAttribute("role", "status");
+    corpo.appendChild(aviso);
+    var listaBox = criar("section", "pm-meus"); listaBox.hidden = true;
+    corpo.appendChild(listaBox);
+
+    var pedidos = [];
+    if (!ehAdmin) {
+      var r = await api("premio_minhas", { email: email });
+      if (corpo.dataset.t !== tk) return;
+      if (r.ok) pedidos = r.data.pedidos || [];
+    }
+    desenharPedidos();
+
+    function ativos() {
+      var m = {};
+      pedidos.forEach(function (x) { if (x.status !== "recusada") m[x.nivel] = 1; });
+      return m;
+    }
+
+    function desenharPedidos() {
+      listaBox.textContent = "";
+      listaBox.hidden = !pedidos.length;
+      if (!pedidos.length) return;
+      listaBox.appendChild(criar("h3", "pm-h", "Minhas solicitações"));
+      pedidos.forEach(function (x) {
+        var c = criar("article", "pm-ped" + (x.status === "recusada" ? " recusada" : ""));
+        var cab = criar("div", "pm-ped-cab");
+        var p = premioPorId(x.nivel);
+        if (p.img) { var im = criar("img", "pm-ped-img"); im.src = p.img; im.alt = ""; cab.appendChild(im); }
+        else cab.appendChild(criar("div", "pm-ped-img pm-ped-1m", "1M"));
+        var tx = criar("div", "pm-ped-tx");
+        tx.appendChild(criar("h4", "", x.premio || p.nome));
+        var quando = ""; try { quando = new Date(x.created_at).toLocaleDateString("pt-BR"); } catch (e) {}
+        tx.appendChild(criar("p", "", "Pedido em " + quando + (x.nome_placa ? " · Nome na placa: " + x.nome_placa : "")));
+        cab.appendChild(tx);
+        cab.appendChild(criar("span", "pm-st st-" + x.status, PM_STATUS[x.status] || x.status));
+        c.appendChild(cab);
+        if (x.status !== "recusada") {
+          var trilho = criar("ol", "pm-trilho");
+          var at = PM_ETAPAS.indexOf(x.status);
+          PM_ETAPAS.forEach(function (e, i) {
+            var li = criar("li", i < at ? "feito" : (i === at ? "agora" : ""));
+            li.appendChild(criar("span", "pm-ponto"));
+            li.appendChild(criar("span", "pm-et", PM_STATUS[e]));
+            if (i === at) li.setAttribute("aria-current", "step");
+            trilho.appendChild(li);
+          });
+          c.appendChild(trilho);
+        }
+        if (x.rastreio) {
+          var ra = criar("div", "pm-rastreio");
+          ra.appendChild(criar("span", "", "Código de rastreio"));
+          ra.appendChild(criar("strong", "", x.rastreio));
+          var cp = criar("button", "pm-copiar", "Copiar"); cp.type = "button";
+          cp.addEventListener("click", function () {
+            try { navigator.clipboard.writeText(x.rastreio).then(function () { cp.textContent = "Copiado"; setTimeout(function () { cp.textContent = "Copiar"; }, 1600); }); } catch (e) {}
+          });
+          ra.appendChild(cp);
+          c.appendChild(ra);
+        }
+        if (x.nota) c.appendChild(criar("p", "pm-nota", x.nota));
+        listaBox.appendChild(c);
+      });
+    }
+
+    // ----- formulário -----
+    var form = criar("form", "pm-form"); form.noValidate = true;
+    var campos = {};
+    function bloco(num, titulo, dica) {
+      var b = criar("fieldset", "pm-bloco");
+      var lg = criar("legend", "pm-leg");
+      lg.appendChild(criar("span", "pm-num", String(num)));
+      lg.appendChild(criar("span", "", titulo));
+      b.appendChild(lg);
+      if (dica) b.appendChild(criar("p", "pm-dica", dica));
+      form.appendChild(b);
+      return b;
+    }
+    function campo(pai, id, rot, opc) {
+      opc = opc || {};
+      var w = criar("div", "pm-campo" + (opc.cls ? " " + opc.cls : ""));
+      var l = criar("label", "", rot); l.htmlFor = "pm-" + id;
+      if (opc.opcional) l.appendChild(criar("span", "pm-opc", " (opcional)"));
+      var f;
+      if (opc.select) {
+        f = criar("select");
+        var o0 = criar("option", "", "UF"); o0.value = ""; f.appendChild(o0);
+        opc.select.forEach(function (v) { var o = criar("option", "", v); o.value = v; f.appendChild(o); });
+      } else {
+        f = criar("input"); f.type = opc.tipo || "text";
+        if (opc.ph) f.placeholder = opc.ph;
+        if (opc.modo) f.inputMode = opc.modo;
+      }
+      f.id = "pm-" + id; f.name = id;
+      if (opc.auto) f.autocomplete = opc.auto;
+      if (opc.max) f.maxLength = opc.max;
+      if (!opc.opcional) f.required = true;
+      var er = criar("span", "pm-erro"); er.id = "pm-e-" + id;
+      f.setAttribute("aria-describedby", er.id);
+      w.appendChild(l); w.appendChild(f); w.appendChild(er);
+      pai.appendChild(w);
+      campos[id] = { f: f, er: er, w: w };
+      f.addEventListener("input", function () { limparErro(id); });
+      f.addEventListener("change", function () { limparErro(id); });
+      return f;
+    }
+    function erroCampo(id, txt) {
+      var c = campos[id]; if (!c) return;
+      c.w.classList.add("tem-erro"); c.er.textContent = txt; c.f.setAttribute("aria-invalid", "true");
+    }
+    function limparErro(id) {
+      var c = campos[id]; if (!c) return;
+      c.w.classList.remove("tem-erro"); c.er.textContent = ""; c.f.removeAttribute("aria-invalid");
+    }
+
+    // 1. prêmio
+    var b1 = bloco(1, "Qual prêmio você conquistou?", "O prêmio é liberado quando você atinge o valor em comissões sacadas.");
+    var grade = criar("div", "pm-grade"); grade.setAttribute("role", "radiogroup"); grade.setAttribute("aria-label", "Prêmio");
+    var jaTem = ativos();
+    PREMIOS.forEach(function (p) {
+      var lb = criar("label", "pm-op" + (jaTem[p.id] ? " pedido" : ""));
+      var rd = criar("input"); rd.type = "radio"; rd.name = "nivel"; rd.value = p.id; rd.className = "pm-radio";
+      if (jaTem[p.id]) rd.disabled = true;
+      rd.addEventListener("change", function () {
+        limparErro("nivel");
+        grade.querySelectorAll(".pm-op").forEach(function (x) { x.classList.toggle("on", x === lb); });
+      });
+      lb.appendChild(rd);
+      lb.appendChild(imgPremio(p));
+      var tx = criar("span", "pm-op-tx");
+      tx.appendChild(criar("strong", "", p.nome));
+      tx.appendChild(criar("span", "", jaTem[p.id] ? "Já solicitado" : p.meta));
+      lb.appendChild(tx);
+      lb.appendChild(criar("span", "pm-marca"));
+      grade.appendChild(lb);
+    });
+    b1.appendChild(grade);
+    var erNivel = criar("span", "pm-erro"); b1.appendChild(erNivel);
+    campos.nivel = { f: grade.querySelector("input:not(:disabled)") || grade, er: erNivel, w: b1 };
+
+    // 2. dados
+    var b2 = bloco(2, "Seus dados", "Usamos para conferir as suas comissões e falar com você sobre a entrega.");
+    var g2 = criar("div", "pm-linhas"); b2.appendChild(g2);
+    campo(g2, "nome", "Nome completo", { auto: "name", max: 120, cls: "larga" });
+    campo(g2, "nome_placa", "Nome que vai gravado na placa", { max: 60, cls: "larga", ph: "Como você quer ser chamado na placa" });
+    mascara(campo(g2, "cpf", "CPF", { modo: "numeric", max: 14, ph: "000.000.000-00" }), mCpf);
+    mascara(campo(g2, "whatsapp", "WhatsApp com DDD", { tipo: "tel", auto: "tel-national", modo: "tel", max: 16, ph: "(92) 90000-0000" }), mFone);
+    var emailBox = criar("div", "pm-campo larga");
+    emailBox.appendChild(criar("label", "", "E-mail da comunidade"));
+    emailBox.appendChild(criar("div", "pm-fixo", ehAdmin ? "Entre com o e-mail de um afiliado para enviar" : email));
+    g2.appendChild(emailBox);
+    campo(g2, "instagram", "Instagram", { opcional: true, max: 60, ph: "@seuperfil" });
+    campo(g2, "sacado", "Quanto você já sacou em comissões", { opcional: true, max: 40, modo: "decimal", ph: "R$ 10.000" });
+    campo(g2, "comprovante", "Link do print das comissões", { opcional: true, tipo: "url", max: 500, cls: "larga", ph: "https://drive.google.com/..." });
+
+    // 3. endereço
+    var b3 = bloco(3, "Endereço de entrega", "Confira com calma: é para este endereço que o prêmio vai.");
+    var g3 = criar("div", "pm-linhas"); b3.appendChild(g3);
+    var cep = campo(g3, "cep", "CEP", { auto: "postal-code", modo: "numeric", max: 9, ph: "00000-000" });
+    mascara(cep, mCep);
+    var cepInfo = criar("span", "pm-cep-info"); campos.cep.w.appendChild(cepInfo);
+    campo(g3, "rua", "Rua / avenida", { auto: "address-line1", max: 160, cls: "larga" });
+    campo(g3, "numero", "Número", { max: 20, modo: "numeric" });
+    campo(g3, "complemento", "Complemento", { opcional: true, auto: "address-line2", max: 80, ph: "Apto, bloco, casa" });
+    campo(g3, "bairro", "Bairro", { max: 80 });
+    campo(g3, "cidade", "Cidade", { auto: "address-level2", max: 80 });
+    campo(g3, "uf", "Estado", { auto: "address-level1", select: UFS });
+    campo(g3, "referencia", "Ponto de referência", { opcional: true, max: 160, cls: "larga" });
+
+    var ultimoCep = "";
+    cep.addEventListener("input", async function () {
+      var d = soNum(cep.value);
+      if (d.length !== 8 || d === ultimoCep) return;
+      ultimoCep = d; cepInfo.textContent = "Buscando endereço...";
+      try {
+        var rr = await fetch("https://viacep.com.br/ws/" + d + "/json/");
+        var j = await rr.json();
+        if (j.erro) { cepInfo.textContent = "CEP não encontrado. Preencha o endereço à mão."; return; }
+        if (j.logradouro && !campos.rua.f.value) campos.rua.f.value = j.logradouro;
+        if (j.bairro && !campos.bairro.f.value) campos.bairro.f.value = j.bairro;
+        if (j.localidade) campos.cidade.f.value = j.localidade;
+        if (j.uf) campos.uf.f.value = j.uf;
+        ["rua", "bairro", "cidade", "uf"].forEach(limparErro);
+        cepInfo.textContent = "";
+        (campos.rua.f.value ? campos.numero.f : campos.rua.f).focus();
+      } catch (e) { cepInfo.textContent = ""; }
+    });
+
+    var fim = criar("div", "pm-fim");
+    var enviar = criar("button", "pm-enviar", "Enviar solicitação"); enviar.type = "submit";
+    var geral = criar("p", "pm-geral"); geral.setAttribute("role", "alert");
+    fim.appendChild(enviar); fim.appendChild(geral);
+    fim.appendChild(criar("p", "pm-letra", "Seus dados ficam só com a equipe Amazolé e são usados apenas para conferir e entregar o prêmio."));
+    form.appendChild(fim);
+    corpo.appendChild(form);
+
+    if (Object.keys(jaTem).length === PREMIOS.length) {
+      form.hidden = true;
+    }
+
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      geral.textContent = "";
+      var sel = form.querySelector('input[name="nivel"]:checked');
+      var dados = { email: ehAdmin ? "" : email, nivel: sel ? sel.value : "" };
+      Object.keys(campos).forEach(function (k) { if (k !== "nivel") dados[k] = campos[k].f.value.trim(); });
+      var erros = [];
+      if (!sel) erros.push(["nivel", "Escolha qual prêmio você conquistou."]);
+      Object.keys(campos).forEach(function (k) {
+        if (k === "nivel") return;
+        var f = campos[k].f;
+        if (f.required && !f.value.trim()) erros.push([k, "Preencha este campo."]);
+      });
+      if (dados.cpf && !cpfValido(dados.cpf)) erros.push(["cpf", "Confira o CPF: os números não batem."]);
+      var w = soNum(dados.whatsapp).length;
+      if (dados.whatsapp && (w < 10 || w > 11)) erros.push(["whatsapp", "Informe o WhatsApp com DDD."]);
+      if (dados.cep && soNum(dados.cep).length !== 8) erros.push(["cep", "O CEP precisa ter 8 números."]);
+      if (dados.comprovante && !/^https:\/\//i.test(dados.comprovante)) erros.push(["comprovante", "O link precisa começar com https://"]);
+      if (erros.length) {
+        erros.forEach(function (x) { erroCampo(x[0], x[1]); });
+        geral.textContent = erros.length === 1 ? "Falta corrigir 1 campo." : "Falta corrigir " + erros.length + " campos.";
+        var alvo = campos[erros[0][0]];
+        if (alvo && alvo.w) alvo.w.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (alvo && alvo.f && alvo.f.focus) try { alvo.f.focus({ preventScroll: true }); } catch (x) {}
+        return;
+      }
+      enviar.disabled = true; enviar.textContent = "Enviando...";
+      var r = await api("premio_solicitar", dados);
+      enviar.disabled = false; enviar.textContent = "Enviar solicitação";
+      if (!r.ok) {
+        var e2 = r.data && r.data.erro;
+        if (e2 === "campo_obrigatorio" && r.data.campo) { erroCampo(r.data.campo, "Preencha este campo."); geral.textContent = "Falta preencher um campo."; return; }
+        var m = PM_ERROS[e2];
+        if (m && m[0]) erroCampo(m[0], m[1]);
+        geral.textContent = m ? m[1] : "Não foi possível enviar agora. Confira a internet e tente de novo.";
+        return;
+      }
+      if (corpo.dataset.t !== tk) return;
+      var p = premioPorId(dados.nivel);
+      aviso.hidden = false; aviso.textContent = "";
+      aviso.appendChild(criar("strong", "", "Pedido da " + p.nome + " enviado!"));
+      aviso.appendChild(criar("span", "", " Nossa equipe vai conferir as suas comissões e você acompanha cada etapa aqui."));
+      corpo.textContent = "";
+      renderPremiacao(corpo).then(function () {
+        var a2 = corpo.querySelector(".pm-aviso");
+        if (a2) { a2.hidden = false; a2.replaceChildren.apply(a2, Array.prototype.slice.call(aviso.childNodes)); }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+  }
+
   function abrirSecao(id) {
     var todas = secoes();
     var sec = todas.filter(function (x) { return x.id === id; })[0] || todas[0];
@@ -1652,7 +2103,7 @@ document.addEventListener('click',function(e){
       renderAdmin(corpo);
       return;
     }
-    var rotaAdmin = { admin_resumo: "resumo", admin_engajamento: "engajamento", admin_conteudo: "conteudo", admin_menu: "menu", admin_config: "config" }[sec.id];
+    var rotaAdmin = { admin_resumo: "resumo", admin_engajamento: "engajamento", admin_premios: "premios", admin_conteudo: "conteudo", admin_menu: "menu", admin_config: "config" }[sec.id];
     if (rotaAdmin) {
       corpo.className = "main-body admin";
       corpo.appendChild(criar("div", "vazio", "Carregando..."));
@@ -1687,6 +2138,7 @@ document.addEventListener('click',function(e){
       return;
     }
     if (sec.id === "trilha") { corpo.className = "main-body trilha"; renderTrilha(corpo); return; }
+    if (sec.id === "premiacao") { corpo.className = "main-body pm"; renderPremiacao(corpo); return; }
     corpo.className = "main-body" + (sec.posts ? "" : " cards");
     var itens = CONTEUDO[sec.id] || [];
     if (!itens.length) {

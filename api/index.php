@@ -230,6 +230,26 @@ function garantirEsquema(PDO $pdo): void {
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
         }
     } catch (Throwable $e) { error_log('[comunidade-api] tabelas novas: ' . $e->getMessage()); }
+    // tabela nova: pedidos de premiação (placas e quadros)
+    try {
+        $tp = (int) $pdo->query("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = 'premiacoes'")->fetchColumn();
+        if (!$tp) {
+            $pdo->exec("CREATE TABLE IF NOT EXISTS premiacoes (
+                id CHAR(36) NOT NULL PRIMARY KEY,
+                email VARCHAR(254) NOT NULL,
+                nivel VARCHAR(10) NOT NULL,
+                status VARCHAR(20) NOT NULL DEFAULT 'analise',
+                nome VARCHAR(120) NOT NULL, nome_placa VARCHAR(60) NOT NULL, cpf VARCHAR(14) NOT NULL, whatsapp VARCHAR(30) NOT NULL,
+                instagram VARCHAR(60) NULL, sacado VARCHAR(40) NULL, comprovante VARCHAR(500) NULL,
+                cep VARCHAR(9) NOT NULL, rua VARCHAR(160) NOT NULL, numero VARCHAR(20) NOT NULL, complemento VARCHAR(80) NULL,
+                bairro VARCHAR(80) NOT NULL, cidade VARCHAR(80) NOT NULL, uf CHAR(2) NOT NULL, referencia VARCHAR(160) NULL,
+                rastreio VARCHAR(80) NULL, nota VARCHAR(500) NULL,
+                created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+                KEY idx_email (email), KEY idx_status (status, created_at)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+        }
+    } catch (Throwable $e) { error_log('[comunidade-api] premiacoes: ' . $e->getMessage()); }
     if ($n === 3) return;
     $sqls = [
         "CREATE TABLE IF NOT EXISTS config (
@@ -280,6 +300,40 @@ function exigirAfiliado(array $j): void {
     $email = email_ok($j['email'] ?? null);
     $ok = $email !== null && q("SELECT 1 FROM afiliados WHERE email = ? AND status = 'aprovado'", [$email])->fetch();
     if (!$ok) resp(403, ['erro' => 'sem_acesso']);
+}
+
+// ===== Premiações (placas 10K, 50K, 100K e 1 milhão) =====
+const PREMIO_NIVEIS = ['10k' => 'Placa 10K', '50k' => 'Quadro 50K', '100k' => 'Quadro 100K', '1m' => 'Placa 1 Milhão'];
+const PREMIO_STATUS = ['analise' => 'Em análise', 'aprovada' => 'Aprovada', 'enviada' => 'Enviada', 'entregue' => 'Entregue', 'recusada' => 'Recusada'];
+
+function obrig($v, int $max, string $campo): string {
+    $t = texto($v, $max);
+    if ($t === null) resp(400, ['erro' => 'campo_obrigatorio', 'campo' => $campo]);
+    return $t;
+}
+
+function cpf_ok($v): string {
+    $d = preg_replace('/\D/', '', is_string($v) ? $v : '');
+    if (strlen($d) !== 11 || preg_match('/^(\d)\1{10}$/', $d)) resp(400, ['erro' => 'cpf_invalido']);
+    for ($t = 9; $t < 11; $t++) {
+        $s = 0;
+        for ($i = 0; $i < $t; $i++) $s += (int) $d[$i] * (($t + 1) - $i);
+        if ((int) $d[$t] !== ((10 * $s) % 11) % 10) resp(400, ['erro' => 'cpf_invalido']);
+    }
+    return substr($d, 0, 3) . '.' . substr($d, 3, 3) . '.' . substr($d, 6, 3) . '-' . substr($d, 9);
+}
+
+function premio_linha(array $r, bool $completo): array {
+    $o = [
+        'id' => $r['id'], 'nivel' => $r['nivel'], 'premio' => PREMIO_NIVEIS[$r['nivel']] ?? $r['nivel'],
+        'status' => $r['status'], 'rastreio' => $r['rastreio'], 'nota' => $r['nota'],
+        'nome_placa' => $r['nome_placa'], 'cidade' => $r['cidade'], 'uf' => $r['uf'],
+        'created_at' => iso($r['created_at']), 'updated_at' => iso($r['updated_at']),
+    ];
+    if ($completo) {
+        foreach (['email', 'nome', 'cpf', 'whatsapp', 'instagram', 'sacado', 'comprovante', 'cep', 'rua', 'numero', 'complemento', 'bairro', 'referencia'] as $k) $o[$k] = $r[$k];
+    }
+    return $o;
 }
 
 function secao_ok($v): string {
@@ -953,6 +1007,98 @@ try {
             entrada();
             exigirAdmin();
             cfg_set('webhook_secret', bin2hex(random_bytes(24)));
+            resp(200, ['ok' => true]);
+        }
+
+        // ===== Afiliado: pedir a placa/quadro de premiação =====
+        case 'premio_solicitar': {
+            exigirPost();
+            $j = entrada();
+            if (adminAtual() !== null && email_ok($j['email'] ?? null) === null) resp(400, ['erro' => 'admin_nao_solicita']);
+            exigirAfiliado($j);
+            limitar('premio:' . ip(), 10, 3600);
+            $em = email_ok($j['email'] ?? null);
+            if ($em === null) resp(400, ['erro' => 'email_invalido']);
+            $nivel = $j['nivel'] ?? '';
+            if (!is_string($nivel) || !isset(PREMIO_NIVEIS[$nivel])) resp(400, ['erro' => 'nivel_invalido']);
+            if (q("SELECT 1 FROM premiacoes WHERE email = ? AND nivel = ? AND status <> 'recusada' LIMIT 1", [$em, $nivel])->fetch()) resp(409, ['erro' => 'ja_solicitado']);
+            $whats = preg_replace('/\D/', '', obrig($j['whatsapp'] ?? null, 30, 'whatsapp'));
+            if (strlen($whats) < 10 || strlen($whats) > 13) resp(400, ['erro' => 'whatsapp_invalido']);
+            $cep = preg_replace('/\D/', '', obrig($j['cep'] ?? null, 9, 'cep'));
+            if (strlen($cep) !== 8) resp(400, ['erro' => 'cep_invalido']);
+            $uf = strtoupper(obrig($j['uf'] ?? null, 2, 'uf'));
+            if (!preg_match('/^(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|SE|TO)$/', $uf)) resp(400, ['erro' => 'uf_invalida']);
+            $id = uuid();
+            $nome = obrig($j['nome'] ?? null, 120, 'nome');
+            q('INSERT INTO premiacoes (id, email, nivel, nome, nome_placa, cpf, whatsapp, instagram, sacado, comprovante, cep, rua, numero, complemento, bairro, cidade, uf, referencia)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                $id, $em, $nivel, $nome, obrig($j['nome_placa'] ?? null, 60, 'nome_placa'), cpf_ok($j['cpf'] ?? null), $whats,
+                texto($j['instagram'] ?? null, 60), texto($j['sacado'] ?? null, 40), url_https($j['comprovante'] ?? null),
+                substr($cep, 0, 5) . '-' . substr($cep, 5), obrig($j['rua'] ?? null, 160, 'rua'), obrig($j['numero'] ?? null, 20, 'numero'),
+                texto($j['complemento'] ?? null, 80), obrig($j['bairro'] ?? null, 80, 'bairro'), obrig($j['cidade'] ?? null, 80, 'cidade'), $uf,
+                texto($j['referencia'] ?? null, 160),
+            ]);
+            q('UPDATE afiliados SET nome = COALESCE(NULLIF(nome, \'\'), ?), whatsapp = COALESCE(NULLIF(whatsapp, \'\'), ?) WHERE email = ?', [$nome, $whats, $em]);
+            // Avisa os administradores por e-mail (não trava o pedido se o e-mail falhar)
+            try {
+                $txt = "Nova solicitação de premiação na comunidade.\r\n\r\nPrêmio: " . PREMIO_NIVEIS[$nivel] . "\r\nAfiliado: $nome ($em)\r\n\r\nVeja os dados em Administração > Premiações:\r\n" . rtrim($CFG['site'], '/') . "/\r\n";
+                foreach (q('SELECT email FROM admins LIMIT 3')->fetchAll() as $ad) enviarEmail($ad['email'], 'Nova solicitação: ' . PREMIO_NIVEIS[$nivel], $txt);
+            } catch (Throwable $e) { /* segue */ }
+            resp(200, ['ok' => true, 'id' => $id]);
+        }
+
+        case 'premio_minhas': {
+            exigirPost();
+            $j = entrada();
+            exigirAfiliado($j);
+            $em = email_ok($j['email'] ?? null);
+            if ($em === null) resp(200, ['pedidos' => []]);
+            $rows = q('SELECT * FROM premiacoes WHERE email = ? ORDER BY created_at DESC LIMIT 20', [$em])->fetchAll();
+            resp(200, ['pedidos' => array_map(fn($r) => premio_linha($r, false), $rows)]);
+        }
+
+        // ===== Admin: pedidos de premiação =====
+        case 'premios_admin': {
+            exigirAdmin();
+            $rows = q('SELECT * FROM premiacoes ORDER BY created_at DESC LIMIT 2000')->fetchAll();
+            resp(200, ['pedidos' => array_map(fn($r) => premio_linha($r, true), $rows)]);
+        }
+
+        case 'premio_atualizar': {
+            exigirPost();
+            $j = entrada();
+            exigirAdmin();
+            $id = id_ok($j['id'] ?? null);
+            $st = $j['status'] ?? '';
+            if (!is_string($st) || !isset(PREMIO_STATUS[$st])) resp(400, ['erro' => 'status_invalido']);
+            $antes = q('SELECT * FROM premiacoes WHERE id = ?', [$id])->fetch();
+            if (!$antes) resp(404, ['erro' => 'nao_encontrado']);
+            $rastreio = texto($j['rastreio'] ?? null, 80);
+            $nota = texto($j['nota'] ?? null, 500);
+            q('UPDATE premiacoes SET status = ?, rastreio = ?, nota = ? WHERE id = ?', [$st, $rastreio, $nota, $id]);
+            // Avisa o afiliado quando o status muda
+            $avisado = false;
+            if ($st !== $antes['status'] && !empty($j['avisar'])) {
+                $premio = PREMIO_NIVEIS[$antes['nivel']] ?? 'premiação';
+                $frases = [
+                    'analise' => "Recebemos o seu pedido da $premio e ele está em análise.",
+                    'aprovada' => "Seu pedido da $premio foi aprovado! Agora ela vai para produção e envio.",
+                    'enviada' => "Sua $premio foi enviada!" . ($rastreio ? " Código de rastreio: $rastreio" : ''),
+                    'entregue' => "Sua $premio foi entregue. Parabéns pela conquista!",
+                    'recusada' => "Seu pedido da $premio não foi aprovado.",
+                ];
+                $corpo = "Olá, " . $antes['nome'] . "!\r\n\r\n" . $frases[$st] . ($nota ? "\r\n\r\n$nota" : '') .
+                    "\r\n\r\nAcompanhe na comunidade, em Solicitar premiação:\r\n" . rtrim($CFG['site'], '/') . "/\r\n\r\nEquipe Amazolé\r\n";
+                try { $avisado = enviarEmail($antes['email'], $premio . ': ' . PREMIO_STATUS[$st], $corpo); } catch (Throwable $e) { $avisado = false; }
+            }
+            resp(200, ['ok' => true, 'avisado' => $avisado]);
+        }
+
+        case 'premio_remover': {
+            exigirPost();
+            $j = entrada();
+            exigirAdmin();
+            q('DELETE FROM premiacoes WHERE id = ?', [id_ok($j['id'] ?? null)]);
             resp(200, ['ok' => true]);
         }
 

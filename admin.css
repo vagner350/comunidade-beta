@@ -84,3 +84,37 @@ dialog.dlg-adm small.dica[hidden]{display:none}
 .av-form input:not([type=checkbox]),.av-form textarea,.av-form select{width:100%;box-sizing:border-box;border:1px solid #cfd4ea;border-radius:10px;padding:10px 12px;font:inherit}
 .av-form .chk{font-weight:600;margin-top:12px}
 .av-form .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+
+/* Premiações (pedidos de placas e quadros) */
+.pmA-tiles{grid-template-columns:repeat(4,1fr)}
+.pmA-lista{display:grid;gap:12px;margin-top:12px}
+.pmA-card{background:#fff;border:1px solid #d5e3da;border-radius:18px;padding:18px;color:#13271f}
+.pmA-cab{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.pmA-tit{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pmA-tit strong{font-family:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;font-size:1.15rem;color:#0f3d2e}
+.pmA-tit span{color:#4f6358;font-size:.9rem;overflow-wrap:anywhere}
+.pmA-grade{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pmA-col{background:#f5f9f6;border-radius:14px;padding:14px}
+.pmA-col h4{margin:0 0 8px;font-size:.82rem;color:#4f6358;font-weight:700}
+.pmA-col dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0}
+.pmA-col dt{color:#4f6358;font-size:.85rem}
+.pmA-col dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.pmA-col dd a{color:#1d7a52;font-weight:700}
+.pmA-end{white-space:pre-line;margin:0;font-weight:600;line-height:1.5}
+.pmA-ref{margin:8px 0 0;color:#4f6358;font-size:.9rem}
+.pmA-acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pmA-acoes a.abtn{text-decoration:none;display:inline-flex;align-items:center}
+.pmA-ed{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;padding-top:16px;border-top:1px solid #d5e3da}
+.pmA-ed label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:.88rem;color:#13271f}
+.pmA-ed label.chk{flex-direction:row;align-items:center;gap:8px;font-weight:500}
+.pmA-ed select,.pmA-ed input[type=text],.pmA-ed textarea{min-height:46px;padding:10px 12px;border:2px solid #d5e3da;border-radius:12px;font:inherit;font-size:16px;background:#fff;color:#13271f;width:100%;box-sizing:border-box}
+.pmA-ed textarea{min-height:70px;resize:vertical}
+.pmA-ed select:focus,.pmA-ed input:focus,.pmA-ed textarea:focus{outline:none;border-color:#1d7a52}
+.pmA-larga{grid-column:1/-1}
+.pmA-ed .msg:empty{display:none}
+@media (max-width:900px){
+  .pmA-tiles{grid-template-columns:1fr 1fr}
+  .pmA-grade,.pmA-ed{grid-template-columns:1fr}
+  .pmA-card{padding:14px}
+  .pmA-acoes .abtn{flex:1 1 auto;justify-content:center;min-height:46px}
+}

@@ -5,7 +5,7 @@
 
   (function () {
     var l = document.createElement("link");
-    l.rel = "stylesheet"; l.href = "admin.css?v=20261029b";
+    l.rel = "stylesheet"; l.href = "admin.css?v=20261202";
     document.head.appendChild(l);
   })();
 
@@ -180,7 +180,7 @@
   async function conteudo(corpo) {
     cont.corpo = corpo; cont.t = corpo.dataset.t;
     corpo.textContent = "";
-    var secs = menuCompleto().filter(function (s) { return s.id !== "cursos"; });
+    var secs = menuCompleto().filter(function (s) { return s.id !== "cursos" && s.id !== "premiacao"; });
     if (!cont.secao || !secs.some(function (s) { return s.id === cont.secao; })) {
       cont.secao = secs.some(function (s) { return s.id === "criativos"; }) ? "criativos" : (secs.length ? secs[0].id : "");
     }
@@ -407,7 +407,7 @@
 
   function form(it) {
     var blocoLinks = null;
-    var secs = menuCompleto().filter(function (s) { return s.id !== "cursos"; });
+    var secs = menuCompleto().filter(function (s) { return s.id !== "cursos" && s.id !== "premiacao"; });
     var m0 = modo(it ? it.secao : cont.secao);
     formulario({
       titulo: it ? "Editar " + m0.item.toLowerCase() : "Novo " + m0.item.toLowerCase(),
@@ -777,5 +777,182 @@
     });
   }
 
-  window.Admin = { resumo: resumo, engajamento: engajamento, conteudo: conteudo, menu: menu, config: config };
+  // ===================================================================
+  // PREMIAÇÕES: pedidos de placas e quadros
+  // ===================================================================
+  var PM_ST = [["analise", "Em análise"], ["aprovada", "Aprovada"], ["enviada", "Enviada"], ["entregue", "Entregue"], ["recusada", "Recusada"]];
+  var pm = { pedidos: [], filtro: "abertos", busca: "" };
+
+  async function premios(corpo) {
+    var t = corpo.dataset.t;
+    corpo.textContent = "";
+    var tiles = el("div", "ad-tiles pmA-tiles");
+    var barra = el("div", "adm-bar");
+    var busca = el("input"); busca.type = "search"; busca.placeholder = "Buscar por nome, e-mail, CPF ou cidade";
+    busca.addEventListener("input", function () { pm.busca = busca.value.trim().toLowerCase(); desenharPm(); });
+    var sel = el("select");
+    [["abertos", "Abertos (análise, aprovada, enviada)"], ["", "Todos"]].concat(PM_ST).forEach(function (o) {
+      var op = el("option", "", o[1]); op.value = o[0]; sel.appendChild(op);
+    });
+    sel.value = pm.filtro;
+    sel.addEventListener("change", function () { pm.filtro = sel.value; desenharPm(); });
+    barra.appendChild(busca); barra.appendChild(sel);
+    barra.appendChild(btn("⬇ Exportar CSV", "abtn ghost", exportarPm));
+    var aviso = el("div", "msg");
+    var area = el("div", "pmA-lista");
+    corpo.appendChild(tiles); corpo.appendChild(barra); corpo.appendChild(aviso); corpo.appendChild(area);
+    area.appendChild(el("div", "vazio", "Carregando..."));
+
+    var r = await api("premios_admin");
+    if (!vivo(corpo, t)) return;
+    if (!r.ok) { area.textContent = ""; msg(aviso, erroTxt(r, "Não foi possível carregar os pedidos."), "err"); return; }
+    pm.pedidos = r.data.pedidos || [];
+    desenharPm();
+
+    function contar() {
+      tiles.textContent = "";
+      var n = {}; pm.pedidos.forEach(function (x) { n[x.status] = (n[x.status] || 0) + 1; });
+      [["analise", "Para analisar"], ["aprovada", "Aprovadas (a enviar)"], ["enviada", "A caminho"], ["entregue", "Entregues"]].forEach(function (k) {
+        var tl = el("div", "ad-tile");
+        tl.appendChild(el("div", "n", String(n[k[0]] || 0)));
+        tl.appendChild(el("div", "l", k[1]));
+        tiles.appendChild(tl);
+      });
+    }
+
+    function desenharPm() {
+      contar();
+      area.textContent = "";
+      var lista = pm.pedidos.filter(function (x) {
+        if (pm.filtro === "abertos" && !/^(analise|aprovada|enviada)$/.test(x.status)) return false;
+        if (pm.filtro && pm.filtro !== "abertos" && x.status !== pm.filtro) return false;
+        if (pm.busca) {
+          var h = [x.nome, x.email, x.cpf, x.cidade, x.uf, x.whatsapp, x.premio, x.nome_placa].join(" ").toLowerCase();
+          if (h.indexOf(pm.busca) < 0) return false;
+        }
+        return true;
+      });
+      if (!lista.length) {
+        area.appendChild(el("div", "vazio", pm.pedidos.length ? "Nenhum pedido com esse filtro." : "Ainda não chegou nenhum pedido de premiação. Quando um afiliado pedir, ele aparece aqui."));
+        return;
+      }
+      lista.forEach(function (x) { area.appendChild(cartao(x)); });
+    }
+
+    function linha(dl, rot, val) {
+      if (!val) return;
+      dl.appendChild(el("dt", "", rot));
+      dl.appendChild(el("dd", "", val));
+    }
+
+    function cartao(x) {
+      var c = el("article", "pmA-card");
+      var cab = el("div", "pmA-cab");
+      var tit = el("div", "pmA-tit");
+      tit.appendChild(el("strong", "", x.premio));
+      tit.appendChild(el("span", "", x.nome + " · " + fmtData(x.created_at)));
+      cab.appendChild(tit);
+      cab.appendChild(el("span", "pm-st st-" + x.status, (PM_ST.filter(function (s) { return s[0] === x.status; })[0] || [0, x.status])[1]));
+      c.appendChild(cab);
+
+      var grade = el("div", "pmA-grade");
+      var d1 = el("div", "pmA-col"); d1.appendChild(el("h4", "", "Afiliado"));
+      var dl1 = el("dl"); d1.appendChild(dl1);
+      linha(dl1, "Nome", x.nome);
+      linha(dl1, "Na placa", x.nome_placa);
+      linha(dl1, "CPF", x.cpf);
+      linha(dl1, "E-mail", x.email);
+      linha(dl1, "WhatsApp", x.whatsapp);
+      linha(dl1, "Instagram", x.instagram);
+      linha(dl1, "Já sacou", x.sacado);
+      if (x.comprovante) {
+        dl1.appendChild(el("dt", "", "Comprovante"));
+        var dd = el("dd"); var a = el("a", "", "Abrir o print"); a.href = x.comprovante; a.target = "_blank"; a.rel = "noopener noreferrer";
+        dd.appendChild(a); dl1.appendChild(dd);
+      }
+      var d2 = el("div", "pmA-col"); d2.appendChild(el("h4", "", "Entrega"));
+      var end = x.rua + ", " + x.numero + (x.complemento ? " - " + x.complemento : "") + "\n" + x.bairro + " - " + x.cidade + "/" + x.uf + "\nCEP " + x.cep;
+      d2.appendChild(el("p", "pmA-end", end));
+      if (x.referencia) d2.appendChild(el("p", "pmA-ref", "Referência: " + x.referencia));
+      var acoesEnd = el("div", "pmA-acoes");
+      acoesEnd.appendChild(btn("Copiar endereço", "abtn peq ghost", function (ev) {
+        var b = ev.currentTarget;
+        var txt = x.nome + "\nCPF " + x.cpf + "\n" + end + (x.referencia ? "\nReferência: " + x.referencia : "") + "\nWhatsApp " + x.whatsapp;
+        try { navigator.clipboard.writeText(txt).then(function () { b.textContent = "Copiado"; setTimeout(function () { b.textContent = "Copiar endereço"; }, 1600); }); } catch (e) {}
+      }));
+      if (x.whatsapp) {
+        var w = el("a", "abtn peq ghost", "Chamar no WhatsApp");
+        w.href = "https://wa.me/" + (x.whatsapp.length <= 11 ? "55" : "") + x.whatsapp + "?text=" + encodeURIComponent("Olá, " + x.nome.split(" ")[0] + "! Aqui é da Amazolé, sobre a sua " + x.premio + ".");
+        w.target = "_blank"; w.rel = "noopener noreferrer";
+        acoesEnd.appendChild(w);
+      }
+      d2.appendChild(acoesEnd);
+      grade.appendChild(d1); grade.appendChild(d2);
+      c.appendChild(grade);
+
+      // edição do status
+      var ed = el("div", "pmA-ed");
+      var l1 = el("label", "", "Status");
+      var st = el("select"); PM_ST.forEach(function (s) { var o = el("option", "", s[1]); o.value = s[0]; st.appendChild(o); }); st.value = x.status;
+      l1.appendChild(st);
+      var l2 = el("label", "", "Código de rastreio");
+      var ra = el("input"); ra.type = "text"; ra.maxLength = 80; ra.value = x.rastreio || ""; ra.placeholder = "Ex.: AA123456789BR";
+      l2.appendChild(ra);
+      var l3 = el("label", "pmA-larga", "Recado para o afiliado (ele vê na página)");
+      var nt = el("textarea"); nt.rows = 2; nt.maxLength = 500; nt.value = x.nota || "";
+      l3.appendChild(nt);
+      var l4 = el("label", "chk pmA-larga");
+      var av = el("input"); av.type = "checkbox"; av.checked = true;
+      l4.appendChild(av); l4.appendChild(document.createTextNode(" Avisar o afiliado por e-mail quando o status mudar"));
+      ed.appendChild(l1); ed.appendChild(l2); ed.appendChild(l3); ed.appendChild(l4);
+      var m = el("div", "msg");
+      var bt = el("div", "pmA-acoes pmA-larga");
+      bt.appendChild(btn("Salvar", "abtn", async function (ev) {
+        var b = ev.currentTarget; b.disabled = true;
+        var rr = await api("premio_atualizar", { id: x.id, status: st.value, rastreio: ra.value.trim(), nota: nt.value.trim(), avisar: av.checked });
+        b.disabled = false;
+        if (!rr.ok) { msg(m, erroTxt(rr, "Não foi possível salvar."), "err"); return; }
+        var mudou = st.value !== x.status;
+        x.status = st.value; x.rastreio = ra.value.trim(); x.nota = nt.value.trim();
+        msg(m, "Salvo." + (mudou && av.checked ? (rr.data.avisado ? " O afiliado foi avisado por e-mail." : " Não foi possível enviar o e-mail de aviso.") : ""), "ok");
+        var pill = cab.querySelector(".pm-st");
+        pill.className = "pm-st st-" + x.status; pill.textContent = (PM_ST.filter(function (s) { return s[0] === x.status; })[0] || [0, x.status])[1];
+        contar();
+      }));
+      bt.appendChild(btn("Excluir pedido", "abtn peq del", async function () {
+        if (!confirm("Excluir o pedido de " + x.nome + " (" + x.premio + ")? Isso não pode ser desfeito.")) return;
+        var rr = await api("premio_remover", { id: x.id });
+        if (!rr.ok) { msg(m, "Não foi possível excluir.", "err"); return; }
+        pm.pedidos = pm.pedidos.filter(function (y) { return y.id !== x.id; });
+        desenharPm();
+      }));
+      ed.appendChild(bt); ed.appendChild(m);
+      c.appendChild(ed);
+      return c;
+    }
+
+    function exportarPm() {
+      function cel(v) {
+        v = v == null ? "" : String(v);
+        if (/^[=+\-@\t\r]/.test(v)) v = "'" + v;
+        return '"' + v.replace(/"/g, '""') + '"';
+      }
+      var cols = [["premio", "Prêmio"], ["status", "Status"], ["nome", "Nome"], ["nome_placa", "Nome na placa"], ["cpf", "CPF"], ["email", "E-mail"], ["whatsapp", "WhatsApp"],
+        ["instagram", "Instagram"], ["sacado", "Já sacou"], ["comprovante", "Comprovante"], ["cep", "CEP"], ["rua", "Rua"], ["numero", "Número"], ["complemento", "Complemento"],
+        ["bairro", "Bairro"], ["cidade", "Cidade"], ["uf", "UF"], ["referencia", "Referência"], ["rastreio", "Rastreio"], ["created_at", "Pedido em"]];
+      var linhas = [cols.map(function (c) { return cel(c[1]); }).join(";")];
+      pm.pedidos.forEach(function (x) {
+        linhas.push(cols.map(function (c) { return cel(c[0] === "created_at" ? fmtData(x.created_at) : x[c[0]]); }).join(";"));
+      });
+      var blob = new Blob(["﻿" + linhas.join("\r\n")], { type: "text/csv;charset=utf-8" });
+      var link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "premiacoes-amazole-" + new Date().toISOString().slice(0, 10) + ".csv";
+      document.body.appendChild(link); link.click(); link.remove();
+      setTimeout(function () { URL.revokeObjectURL(link.href); }, 2000);
+      msg(aviso, pm.pedidos.length + " pedidos exportados.", "ok");
+    }
+  }
+
+  window.Admin = { resumo: resumo, engajamento: engajamento, premios: premios, conteudo: conteudo, menu: menu, config: config };
 })();
